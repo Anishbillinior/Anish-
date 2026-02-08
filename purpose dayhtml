@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌹 Rose Day Special - Anish Khadka 🌹</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Segoe UI,Arial;background:#000;overflow-x:hidden}
+
+/* ---------- PAGE SYSTEM ---------- */
+.page{display:none;min-height:100vh}
+.page.active{display:block;animation:fadeIn 1s forwards}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ---------- PAGE 1 ---------- */
+#page1{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#667eea,#764ba2,#f093fb)
+}
+.envelope-3d{width:300px;height:220px;cursor:pointer;animation:float 3s infinite}
+@keyframes float{50%{transform:translateY(-20px)}}
+.envelope-body{
+background:#fff;
+height:100%;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:80px
+}
+
+/* ---------- PAGE 2 ---------- */
+#page2{
+background:linear-gradient(180deg,#ff9a9e,#fad0c4,#ffecd2,#fcb69f);
+overflow:hidden
+}
+
+/* ---------- PROPOSAL SCENE ---------- */
+.proposal-scene{
+position:relative;
+height:600px;
+margin-top:80px;
+perspective:1200px;   /* 3D depth */
+}
+
+/* ---------- PERSON ---------- */
+.person-container{
+position:absolute;
+bottom:50px;
+left:-400px;
+transform-style:preserve-3d;
+animation:walkIn 3.5s ease-out forwards;
+}
+
+/* WALK TOWARDS VIEWER */
+@keyframes walkIn{
+0%{
+left:-400px;
+transform:scale(0.4) translateZ(-600px);
+opacity:0
+}
+60%{
+left:25%;
+transform:scale(0.9) translateZ(-150px);
+opacity:1
+}
+100%{
+left:25%;
+transform:scale(1.1) translateZ(0);
+opacity:1
+}
+}
+
+/* PERSON BODY */
+.person{
+width:200px;height:350px;position:relative;
+animation:kneel 1.2s ease 4.5s forwards
+}
+@keyframes kneel{
+to{transform:translateY(60px) scaleY(0.85)}
+}
+
+.person-head{
+width:100px;height:100px;
+background:#fdbcb4;
+border-radius:50%;
+position:absolute;left:50px
+}
+.person-face{font-size:60px;position:absolute;top:18px;left:20px}
+.person-torso{
+width:130px;height:150px;
+background:#4a90e2;
+position:absolute;top:100px;left:35px;
+border-radius:30px
+}
+.person-arm{
+width:40px;height:120px;
+background:#4a90e2;
+position:absolute;top:110px;border-radius:20px
+}
+.person-arm.left{
+left:-5px;
+animation:raise 1.2s ease 5.8s forwards
+}
+@keyframes raise{
+to{transform:rotate(-120deg) translateY(-30px)}
+}
+.person-arm.right{right:-5px}
+.person-leg{
+width:45px;height:120px;
+background:#34495e;
+position:absolute;top:240px;border-radius:20px
+}
+.person-leg.left{left:50px}
+.person-leg.right{right:50px}
+
+/* ROSE */
+.hand-rose{
+font-size:120px;
+position:absolute;
+left:-130px;top:140px;
+opacity:0;
+animation:showRose 1s ease 6.5s forwards
+}
+@keyframes showRose{
+to{opacity:1;transform:scale(1) rotate(-45deg)}
+}
+
+/* FLOATING HEARTS */
+.heart{position:absolute;font-size:35px;animation:float 3s infinite}
+@keyframes float{50%{transform:translateY(-20px)}}
+
+/* MESSAGE */
+.proposal-message{
+position:absolute;
+top:0;right:5%;
+background:white;
+padding:40px;
+border-radius:25px;
+max-width:500px;
+opacity:0;
+animation:msg 1s ease 7.5s forwards
+}
+@keyframes msg{
+to{opacity:1;transform:translateX(0)}
+}
+
+button{
+padding:18px 50px;
+font-size:20px;
+border:none;
+border-radius:40px;
+background:#ff6b9d;
+color:white;
+cursor:pointer
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<div class="envelope-3d" onclick="openEnvelope()">
+<div class="envelope-body">💌</div>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+
+<div class="proposal-scene">
+
+<!-- PERSON -->
+<div class="person-container">
+<div class="person">
+<div class="person-head"><div class="person-face">😊</div></div>
+<div class="person-torso"></div>
+<div class="person-arm left"></div>
+<div class="person-arm right"></div>
+<div class="person-leg left"></div>
+<div class="person-leg right"></div>
+<div class="hand-rose">🌹</div>
+</div>
+</div>
+
+<!-- MESSAGE -->
+<div class="proposal-message">
+<h2>🌹 Will You Accept? 🌹</h2>
+<p>This rose is my heart.</p>
+<button onclick="alert('She said YES 💖')">Yes 💕</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function openEnvelope(){
+document.getElementById("page1").classList.remove("active");
+document.getElementById("page2").classList.add("active");
+}
+</script>
+
+</body>
+</html>
